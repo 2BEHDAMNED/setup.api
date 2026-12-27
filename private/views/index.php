@@ -1,25 +1,98 @@
 <?php
     use anorrl\Deployer;
     $versions = Deployer::getAllVersions();
+
+	$region = strtoupper($_SERVER['HTTP_CF_IPCOUNTRY'] ?? 'GB');
+	$country = in_array($region, ['XX', 'T1', ''], true) ? 'GB' : $region;
+	$locale = Locale::composeLocale([
+		'language' => 'en',
+		'region'   => $country,
+	]);
+	$tzName = $_SERVER['HTTP_CF_TIMEZONE'] ?? '';
+	if ($tzName === '' || !in_array($tzName, timezone_identifiers_list(), true)) {
+		$countryZones = DateTimeZone::listIdentifiers(DateTimeZone::PER_COUNTRY, $country);
+		$tzName = $countryZones[0] ?? 'UTC';
+	}
+
+	$timezone = new DateTime()->setTimezone(new DateTimeZone($tzName))->format('T');
 ?><!DOCTYPE html>
 <html>
     <head>
-        <title>anorrl deployhistory</title>
+        <title>.anorrl deploy-history</title>
         <style>
-            pre {
-                display: block;
-                margin-left: 25px;
-            }
+            table {
+                border-collapse: collapse;
+				margin: 5px auto;
+			}
+
+			td, tr {
+				text-align: center;
+				vertical-align: middle;
+			}
+
+			tr[header] td {
+				padding: 5px;
+			}
+
+			tr[header] {
+				border: none !important;
+				cursor: unset !important;
+				user-select: none;
+			}
+
+			td {
+				padding: 5px 15px;
+			}
+
+			tr:hover {
+				border: 1px solid black;
+				margin: -1px;
+				cursor: pointer;
+			}
         </style>
     </head>
     <body>
-        <h2>Hello welcome to the deploy history thingy</h2>
-        <p>this is where uh clients are deployed and what not</p>
-        <hr>
-        <?php foreach($versions as $v): ?>
-        
-        <pre>New <?= $v->type->label() ?> version-<?= $v->hash ?> at <?= $v->date->format("d/m/Y H:i:s A") ?>, file version: <?= $v->version ?>, uploaded by: <?= $v->uploader ?>!</pre>        
-        
-        <?php endforeach ?>
+        <div style="position: fixed;width: 100%;background: white;top: 0;">
+			
+			<h2>Hello welcome to the deploy history thingy</h2>
+			<p>this is where uh clients are deployed and what not</p>
+			<marquee>hi how are you</marquee>
+			<hr>
+		</div>
+		<table style="margin-top: 140px;">
+			<tr header>
+				<td align="center">
+					<strong>.type</strong>
+				</td>
+				<td align="center">
+					<strong>.hash</strong>
+				</td>
+				<td align="center">
+					<strong>.publish_date (<?= $timezone ?>)</strong>
+				</td>
+				<td align="center">
+					<strong>.version</strong>
+				</td>
+				<td align="center">
+					<strong>.uploader</strong>
+				</td>
+			</tr>
+<?php foreach($versions as $v): ?>
+			<?php
+				$date = strtoupper(IntlDateFormatter::formatObject(
+					$v->date->setTimezone(new DateTimeZone($tzName)),
+					'dd/MM/yyyy HH:mm:ss a',
+					$locale
+				));
+			?>
+			<tr>
+				<td><img title="<?= $v->type->label() ?>" src="/images/icons/<?= $v->type->label() ?>.png" width="24"></td>
+				<td><pre>version-<?= $v->hash ?></pre></td>
+				<td style="font-style: italic"><pre><?= $date // ?></pre></td>
+				<td style="font-weight: bold;"><pre><?= $v->version ?></pre></td>
+				<td><img src="/images/uploader/<?= $v->uploader ?>.png" title="&quot;<?= $v->uploader ?>&quot; is the uploader!" width="24"></td>
+			</tr>
+<?php endforeach ?>
+		</table>
     </body>
 </html>
