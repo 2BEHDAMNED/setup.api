@@ -28,6 +28,5 @@
     
     set_content_type("application/octet-stream");
     $return = !str_starts_with($package, "ACC") ? "ACC-{$package}" : $package;
-    //set_attachment("$package.zip");
     exit($data);
 ?>

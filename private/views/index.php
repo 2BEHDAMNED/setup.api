@@ -20,21 +20,21 @@
     <head>
         <title>.anorrl deploy-history</title>
         <style>
-            table {
+            table[versions] {
                 border-collapse: collapse;
 				margin: 5px auto;
 			}
 
-			td, tr {
+			table[versions] td, table[versions] tr {
 				text-align: center;
 				vertical-align: middle;
 			}
 
-			tr[header] td {
+			table[versions] tr[header] td {
 				padding: 5px;
 			}
 
-			tr[header] {
+			table[versions] tr[header] {
 				border: none !important;
 				cursor: unset !important;
 				user-select: none;
@@ -46,7 +46,7 @@
 				padding: 5px 15px;
 			}
 
-			tr:hover {
+			table[versions] tr:hover {
 				background: #666;
 				color: white;
 				border: 1px solid black;
@@ -54,7 +54,7 @@
 				cursor: pointer;
 			}
 
-			tr:active {
+			table[versions] tr:active {
 				background: #AAA;
 			}
         </style>
@@ -64,10 +64,29 @@
 			
 			<h2>Hello welcome to the deploy history thingy</h2>
 			<p>this is where uh clients are deployed and what not</p>
+			<table style="text-align: center;">
+				<tr header>
+					<td align="center">
+						<strong>.icon</strong>
+					</td>
+					<td align="center">
+						<strong>.type</strong>
+					</td></tr>
+				</tr>
+				<tr>
+					<td><img src="/images/icons/Player.png" width="24"></td><td>Player</td>
+				</tr>
+				<tr>
+					<td><img src="/images/icons/Studio.png" width="24"></td><td>Studio</td>
+				</tr>
+				<tr>
+					<td><img src="/images/icons/ACCService.png" width="24"></td><td>ACCService</td>
+				</tr>
+			</table>
 			<marquee>hi how are you</marquee>
 			<hr>
 		</div>
-		<table style="margin-top: 140px;">
+		<table versions style="margin-top: 300px;">
 			<tr header>
 				<td align="center">
 					<strong>.type</strong>
