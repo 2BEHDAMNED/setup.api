@@ -38,6 +38,8 @@
 				border: none !important;
 				cursor: unset !important;
 				user-select: none;
+				background: none !important;
+				color: black !important;
 			}
 
 			td {
@@ -45,9 +47,15 @@
 			}
 
 			tr:hover {
+				background: #666;
+				color: white;
 				border: 1px solid black;
 				margin: -1px;
 				cursor: pointer;
+			}
+
+			tr:active {
+				background: #AAA;
 			}
         </style>
     </head>
@@ -90,7 +98,11 @@
 				<td><pre>version-<?= $v->hash ?></pre></td>
 				<td style="font-style: italic"><pre><?= $date // ?></pre></td>
 				<td style="font-weight: bold;"><pre><?= $v->version ?></pre></td>
-				<td><img src="/images/uploader/<?= $v->uploader ?>.png" title="&quot;<?= $v->uploader ?>&quot; is the uploader!" width="24"></td>
+				<td>
+					<a href="/images/uploader/<?= $v->uploader ?>.png">
+						<img src="/images/uploader/<?= $v->uploader ?>.png" title="&quot;<?= $v->uploader ?>&quot; is the uploader!" width="24">
+					</a>
+				</td>
 			</tr>
 <?php endforeach ?>
 		</table>
